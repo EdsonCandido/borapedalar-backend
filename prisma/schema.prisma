@@ -1,0 +1,54 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  // output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  admin
+  users
+}
+
+model User {
+  cod           Int      @id @default(autoincrement())
+  name          String
+  login         String   @unique
+  role          UserRole  @default(users)
+  password      String
+  profileImage  String?
+  accessToken   String?
+  refreshToken  String?
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+
+  // Relacionamento
+  tours          Tour[]
+
+  @@map("users")
+}
+
+model Tour {
+  cod          Int      @id @default(autoincrement())
+  title        String
+  description  String
+  difficulty   Int
+  date         DateTime
+  image         String
+  isActive      Boolean  @default(true) 
+  createdAt     DateTime @default(now())
+
+  // FK
+  userId        Int
+  user          User     @relation(fields: [userId], references: [cod])
+
+  @@map("tours")
+}

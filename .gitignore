@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+.history
+
+# Keep environment variables out of version control
+
+.env
+.env.prod
+
+#VSCODE FILES
+.vscode
+
+*.log
+
+/generated/prisma
